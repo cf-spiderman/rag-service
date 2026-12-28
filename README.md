@@ -19,38 +19,38 @@ flowchart LR
 ## 快速开始
 （文档检索）：
 
-#本地虚拟环境运行方式：
-    #创建虚拟环境
-    python -m venv .venv
-    #激活虚拟环境
-    source .venv/bin/activate
-    #安装依赖
-    pip install -r requirements.txt
-    #运行程序
-    uvicorn app:app --host 0.0.0.0 --port 8000
-    #测试(重新打开一个终端)
-    curl -X POST http://localhost:8000/ask \
-    -H "Content-Type: application/json" \
-    -d '{"question": "报销逾期了怎么办？"}'
+# 本地虚拟环境运行方式：
+创建虚拟环境
+python -m venv .venv
+激活虚拟环境
+source .venv/bin/activate
+安装依赖
+pip install -r requirements.txt
+运行程序
+uvicorn app:app --host 0.0.0.0 --port 8000
+测试(重新打开一个终端)
+curl -X POST http://localhost:8000/ask \
+-H "Content-Type: application/json" \
+-d '{"question": "报销逾期了怎么办？"}'
 
-#docker运行方式：
-    #创建rag-serviceg镜像服务
-    docker build -t rag-service .
-    #使用镜像创建一个容器
-    sudo -E docker run -p 8000:8000 -e DASHSCOPE_API_KEY rag-service
-    #测试(重新打开一个终端)
-    curl -X POST http://localhost:8000/ask \
-    -H "Content-Type: application/json" \
-    -d '{"question": "远程办公日市内交通能报销吗？"}'
+# docker运行方式：
+创建rag-serviceg镜像服务
+docker build -t rag-service .
+使用镜像创建一个容器
+sudo -E docker run -p 8000:8000 -e DASHSCOPE_API_KEY rag-service
+测试(重新打开一个终端)
+curl -X POST http://localhost:8000/ask \
+-H "Content-Type: application/json" \
+-d '{"question": "远程办公日市内交通能报销吗？"}'
 
-    #查看容器id
-    sudo docker ps 
+查看容器id
+sudo docker ps 
     
-    # 容器内日志
-    sudo docker logs <container_id>
+容器内日志
+sudo docker logs <container_id>
 
-    # 检索日志（如果挂载了卷，或进入容器查看）
-    sudo docker exec <container_id> cat /app/logs/retrieval.log
+检索日志（如果挂载了卷，或进入容器查看）
+sudo docker exec <container_id> cat /app/logs/retrieval.log
 
 
 详细演示见 [docs/demo.md]
