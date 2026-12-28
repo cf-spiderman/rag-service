@@ -13,6 +13,7 @@ flowchart LR
     E --> F[通义千问 qwen-plus]
     F --> G[回答 + 来源]
     B --> H[retrieval.log]
+```
 
 
 ## 快速开始
